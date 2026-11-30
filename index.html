@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>FitForge — Montador e Acompanhamento de Treinos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho superior fixo -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11" />
+              <path d="M6.5 17.5h11" />
+              <path d="M4 9v6" />
+              <path d="M7 7v10" />
+              <path d="M17 7v10" />
+              <path d="M20 9v6" />
+              <path d="M7 12h10" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>FitForge</h1>
+            <span id="headerSummary" class="header-subtitle">Academia • Hipertrofia</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btnOpenExport" class="icon-btn" title="Exportar ficha para WhatsApp" aria-label="Exportar ficha para WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+              <polyline points="16 6 12 2 8 6" />
+              <line x1="12" y1="2" x2="12" y2="15" />
+            </svg>
+            <span class="btn-label-desktop">Exportar</span>
+          </button>
+          <button type="button" id="btnOpenReset" class="icon-btn icon-btn-danger" title="Resetar dados" aria-label="Resetar todos os dados">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+            </svg>
+            <span class="btn-label-desktop">Resetar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navegação principal (barra inferior fixa no mobile, barra superior no desktop) -->
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button type="button" class="nav-tab active" data-tab="montar" aria-controls="tab-montar" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4" />
+          <path d="M12 18v4" />
+          <path d="m4.93 4.93 2.83 2.83" />
+          <path d="m16.24 16.24 2.83 2.83" />
+          <path d="M2 12h4" />
+          <path d="M18 12h4" />
+          <path d="m4.93 19.07 2.83-2.83" />
+          <path d="m16.24 7.76 2.83-2.83" />
+        </svg>
+        <span>Montar Treino</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="ficha" aria-controls="tab-ficha" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <path d="M8 14h.01" />
+          <path d="M12 14h.01" />
+          <path d="M16 14h.01" />
+          <path d="M8 18h.01" />
+          <path d="M12 18h.01" />
+        </svg>
+        <span>Minha Ficha Semanal</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="execucao" aria-controls="tab-execucao" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l2 2" />
+          <path d="M5 3 2 6" />
+          <path d="m22 6-3-3" />
+          <path d="M10 2h4" />
+        </svg>
+        <span>Cronômetro / Execução</span>
+      </button>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main class="app-main">
+      <!-- ==================== ABA 1: MONTAR TREINO ==================== -->
+      <section id="tab-montar" class="tab-panel active" aria-label="Montar Treino">
+        <div class="hero-card">
+          <span class="hero-badge">Gerador Inteligente</span>
+          <h2>Monte seu treino sob medida</h2>
+          <p>Escolha seu ambiente, objetivo, nível e os dias da semana. Montamos uma divisão equilibrada pronta para editar e executar.</p>
+        </div>
+
+        <!-- 1. Local de Treino -->
+        <div class="config-card">
+          <div class="config-header">
+            <span class="step-pill">1</span>
+            <div>
+              <h3>Local de Treino</h3>
+              <p>Define os equipamentos e exercícios sugeridos</p>
+            </div>
+          </div>
+
+          <div class="option-grid option-grid-2" id="configLocal">
+            <button type="button" class="select-card" data-value="Casa">
+              <div class="select-card-top">
+                <span class="select-icon" aria-hidden="true">🏠</span>
+                <span class="check-dot"></span>
+              </div>
+              <strong>Em Casa</strong>
+              <small>Peso corporal, barra fixa, cadeira/banco e mochila com peso</small>
+            </button>
+
+            <button type="button" class="select-card selected" data-value="Academia">
+              <div class="select-card-top">
+                <span class="select-icon" aria-hidden="true">🏋️</span>
+                <span class="check-dot"></span>
+              </div>
+              <strong>Academia</strong>
+              <small>Halteres, barras, polias, cabos e máquinas completas</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Objetivo Principal -->
+        <div class="config-card">
+          <div class="config-header">
+            <span class="step-pill">2</span>
+            <div>
+              <h3>Objetivo Principal</h3>
+              <p>Ajusta séries, faixa de repetições e tempo de descanso</p>
+            </div>
+          </div>
+
+          <div class="option-grid option-grid-2" id="configObjetivo">
+            <button type="button" class="select-card selected" data-value="Hipertrofia">
+              <div class="select-card-top">
+                <span class="select-icon" aria-hidden="true">💪</span>
+                <span class="check-dot"></span>
+              </div>
+              <strong>Hipertrofia</strong>
+              <small>Ganho de massa • 8–12 reps • 60–90s descanso</small>
+            </button>
+
+            <button type="button" class="select-card" data-value="Força">
+              <div class="select-card-top">
+                <span class="select-icon" aria-hidden="true">⚡</span>
+                <span class="check-dot"></span>
+              </div>
+              <strong>Força</strong>
+              <small>Cargas altas • 4–6 reps • 120s descanso</small>
+            </button>
+
+            <button type="button" class="select-card" data-value="Resistência">
+              <div class="select-card-top">
+                <span class="select-icon" aria-hidden="true">🔥</span>
+                <span class="check-dot"></span>
+              </div>
+              <strong>Resistência</strong>
+              <small>Condicionamento • 15–20 reps • 45s descanso</small>
+            </button>
+
+            <button type="button" class="select-card" data-value="Emagrecimento">
+              <div class="select-card-top">
+                <span class="select-icon" aria-hidden="true">🎯</span>
+                <span class="check-dot"></span>
+              </div>
+              <strong>Emagrecimento</strong>
+              <small>Ritmo intenso • 12–15 reps • 45–60s descanso</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Nível de Experiência -->
+        <div class="config-card">
+          <div class="config-header">
+            <span class="step-pill">3</span>
+            <div>
+              <h3>Nível de Experiência</h3>
+              <p>Controla o volume total e a complexidade técnica</p>
+            </div>
+          </div>
+
+          <div class="segmented-control" id="configNivel">
+            <button type="button" class="segment-btn" data-value="Iniciante">Iniciante</button>
+            <button type="button" class="segment-btn selected" data-value="Intermediário">Intermediário</button>
+            <button type="button" class="segment-btn" data-value="Avançado">Avançado</button>
+          </div>
+        </div>
+
+        <!-- 4. Dias Disponíveis na Semana -->
+        <div class="config-card">
+          <div class="config-header">
+            <span class="step-pill">4</span>
+            <div>
+              <h3>Dias Disponíveis na Semana</h3>
+              <p>Toque nos dias para alternar entre treino e descanso</p>
+            </div>
+          </div>
+
+          <div class="preset-days-row" aria-label="Atalhos de frequência semanal">
+            <span class="preset-label">Atalhos:</span>
+            <button type="button" class="chip-btn" data-preset-days="3">3 dias</button>
+            <button type="button" class="chip-btn" data-preset-days="4">4 dias</button>
+            <button type="button" class="chip-btn" data-preset-days="5">5 dias</button>
+            <button type="button" class="chip-btn" data-preset-days="6">6 dias</button>
+          </div>
+
+          <div class="weekday-grid" id="configDias">
+            <!-- Preenchido dinamicamente pelo JS -->
+          </div>
+
+          <div class="division-preview" id="divisionPreview">
+            <!-- Preenchido dinamicamente pelo JS -->
+          </div>
+        </div>
+
+        <!-- Ações do Gerador -->
+        <div class="generator-actions">
+          <button type="button" id="btnGenerateWorkout" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            Gerar Sugestão de Treino
+          </button>
+
+          <button type="button" id="btnStartFromScratch" class="btn btn-secondary">
+            Montar Ficha do Zero
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: MINHA FICHA SEMANAL ==================== -->
+      <section id="tab-ficha" class="tab-panel" aria-label="Minha Ficha Semanal">
+        <div class="section-top">
+          <div>
+            <h2>Minha Ficha Semanal</h2>
+            <p id="fichaSubtitle" class="muted-text">Personalize os exercícios, cargas e descansos de cada dia</p>
+          </div>
+          <button type="button" id="btnQuickExportFicha" class="btn btn-outline btn-sm">
+            Copiar WhatsApp
+          </button>
+        </div>
+
+        <!-- Seletor de dias da semana -->
+        <div class="day-strip" id="fichaDayTabs" role="tablist" aria-label="Dias da semana">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Painel de controle do dia selecionado -->
+        <div class="day-editor-card">
+          <div class="day-editor-top">
+            <div class="day-title-wrap">
+              <label for="inputDayTitle" class="sr-only">Nome do treino do dia</label>
+              <input type="text" id="inputDayTitle" class="day-title-input" placeholder="Ex.: Treino A — Peito e Tríceps" />
+            </div>
+
+            <label class="toggle-switch" title="Alternar entre dia de treino e descanso">
+              <input type="checkbox" id="toggleDayActive" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label" id="toggleDayActiveLabel">Treino</span>
+            </label>
+          </div>
+
+          <div class="day-stats-row" id="fichaDayStats">
+            <!-- Estatísticas do dia via JS -->
+          </div>
+
+          <div class="editor-toolbar">
+            <button type="button" id="btnOpenBankModal" class="btn btn-primary btn-sm">
+              + Banco de Exercícios
+            </button>
+            <button type="button" id="btnOpenCustomModal" class="btn btn-secondary btn-sm">
+              + Exercício Personalizado
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de exercícios do dia -->
+        <div id="fichaExerciseList" class="exercise-list">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: CRONÔMETRO / EXECUÇÃO ==================== -->
+      <section id="tab-execucao" class="tab-panel" aria-label="Cronômetro e Execução">
+        <!-- Cronômetro Regressivo de Descanso -->
+        <div class="timer-card" id="timerCard">
+          <div class="timer-header">
+            <div>
+              <span class="timer-label">Cronômetro de Descanso</span>
+              <p id="timerStatus" class="timer-status">Selecione um tempo ou inicie</p>
+            </div>
+            <button type="button" id="btnTimerSound" class="sound-toggle active" title="Alternar aviso sonoro" aria-label="Alternar aviso sonoro">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>Som ON</span>
+            </button>
+          </div>
+
+          <div class="timer-display-wrap">
+            <div id="timerDisplay" class="timer-display">01:00</div>
+            <div class="timer-progress-track">
+              <div id="timerProgressBar" class="timer-progress-fill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- Alerta visual ao zerar -->
+          <div id="timerAlertBanner" class="timer-alert-banner hidden" role="alert">
+            <span>🔔 Descanso concluído! Bora para a próxima série.</span>
+            <button type="button" id="btnDismissTimerAlert" class="btn-inline-clear">OK</button>
+          </div>
+
+          <!-- Atalhos rápidos -->
+          <div class="timer-presets" aria-label="Tempos rápidos de descanso">
+            <button type="button" class="preset-time-btn" data-seconds="45">45s</button>
+            <button type="button" class="preset-time-btn active" data-seconds="60">60s</button>
+            <button type="button" class="preset-time-btn" data-seconds="90">90s</button>
+            <button type="button" class="preset-time-btn" data-seconds="120">120s</button>
+          </div>
+
+          <!-- Controles do cronômetro -->
+          <div class="timer-controls">
+            <button type="button" id="btnTimerMinus" class="btn btn-secondary btn-sm">-15s</button>
+            <button type="button" id="btnTimerToggle" class="btn btn-primary timer-main-btn">Iniciar</button>
+            <button type="button" id="btnTimerPlus" class="btn btn-secondary btn-sm">+15s</button>
+            <button type="button" id="btnTimerReset" class="btn btn-outline btn-sm">Zerar</button>
+          </div>
+
+          <label class="auto-rest-row">
+            <input type="checkbox" id="chkAutoRest" checked />
+            <span>Iniciar descanso automaticamente ao marcar uma série</span>
+          </label>
+        </div>
+
+        <!-- Seletor de dia no modo execução -->
+        <div class="day-strip" id="execDayTabs" role="tablist" aria-label="Escolher treino do dia">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Barra de progresso do treino -->
+        <div class="progress-card" id="execProgressCard">
+          <div class="progress-card-top">
+            <div>
+              <h3 id="execDayTitle">Treino do Dia</h3>
+              <span id="execProgressText" class="muted-text">0 de 0 séries concluídas</span>
+            </div>
+            <strong id="execProgressPercent" class="progress-percent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="execProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-footer">
+            <button type="button" id="btnResetDayProgress" class="text-btn">
+              Limpar marcações deste dia
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de exercícios para execução -->
+        <div id="execExerciseList" class="exercise-list">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: BANCO DE EXERCÍCIOS ==================== -->
+  <div id="modalBank" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalBankTitle">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalBankTitle">Banco de Exercícios</h3>
+          <p id="bankCountText" class="muted-text">56 exercícios disponíveis</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalBank" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-filters">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="bankSearchInput" placeholder="Buscar por nome, músculo ou equipamento..." />
+        </div>
+
+        <div class="filter-row">
+          <select id="bankFilterGrupo" aria-label="Filtrar por grupo muscular">
+            <option value="Todos">Todos os grupos</option>
+            <option value="Peito">Peito</option>
+            <option value="Costas">Costas</option>
+            <option value="Ombros">Ombros</option>
+            <option value="Bíceps">Bíceps</option>
+            <option value="Tríceps">Tríceps</option>
+            <option value="Antebraço">Antebraço</option>
+            <option value="Pernas">Pernas</option>
+            <option value="Abdômen">Abdômen</option>
+          </select>
+
+          <select id="bankFilterLocal" aria-label="Filtrar por local">
+            <option value="Todos">Casa e Academia</option>
+            <option value="Casa">Em Casa</option>
+            <option value="Academia">Academia</option>
+          </select>
+
+          <select id="bankFilterNivel" aria-label="Filtrar por nível">
+            <option value="Todos">Todos os níveis</option>
+            <option value="Iniciante">Iniciante</option>
+            <option value="Intermediário">Intermediário</option>
+            <option value="Avançado">Avançado</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bankList" class="modal-body bank-list">
+        <!-- Renderizado via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXERCÍCIO PERSONALIZADO ==================== -->
+  <div id="modalCustom" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalCustomTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalCustomTitle">Novo Exercício Personalizado</h3>
+          <p class="muted-text">Será adicionado ao dia atual e salvo no seu banco</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalCustom" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="customExerciseForm" class="modal-body form-stack">
+        <div class="field-group">
+          <label for="customNome">Nome do exercício *</label>
+          <input type="text" id="customNome" required placeholder="Ex.: Flexão Arqueiro ou Supino com Halteres" />
+        </div>
+
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="customGrupo">Grupo muscular</label>
+            <select id="customGrupo">
+              <option value="Peito">Peito</option>
+              <option value="Costas">Costas</option>
+              <option value="Ombros">Ombros</option>
+              <option value="Bíceps">Bíceps</option>
+              <option value="Tríceps">Tríceps</option>
+              <option value="Antebraço">Antebraço</option>
+              <option value="Pernas">Pernas</option>
+              <option value="Abdômen">Abdômen</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="customLocal">Local</label>
+            <select id="customLocal">
+              <option value="Casa">Casa</option>
+              <option value="Academia">Academia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="customNivel">Dificuldade</label>
+            <select id="customNivel">
+              <option value="Iniciante">Iniciante</option>
+              <option value="Intermediário" selected>Intermediário</option>
+              <option value="Avançado">Avançado</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="customEquipamento">Equipamento</label>
+            <input type="text" id="customEquipamento" placeholder="Ex.: Mochila, Elástico, Polia" />
+          </div>
+        </div>
+
+        <div class="field-grid-4">
+          <div class="field-group">
+            <label for="customSeries">Séries</label>
+            <input type="number" id="customSeries" min="1" max="12" value="3" />
+          </div>
+          <div class="field-group">
+            <label for="customReps">Reps</label>
+            <input type="text" id="customReps" value="10-12" />
+          </div>
+          <div class="field-group">
+            <label for="customCarga">Carga (kg)</label>
+            <input type="number" id="customCarga" min="0" step="0.5" value="0" />
+          </div>
+          <div class="field-group">
+            <label for="customDescanso">Desc. (s)</label>
+            <input type="number" id="customDescanso" min="15" max="300" step="5" value="60" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="customDica">Dica rápida de execução</label>
+          <textarea id="customDica" rows="2" placeholder="Ex.: Mantenha o core contraído e controle a descida em 2 segundos."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modalCustom">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar e Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXPORTAR WHATSAPP ==================== -->
+  <div id="modalExport" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalExportTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalExportTitle">Exportar para WhatsApp</h3>
+          <p class="muted-text">Texto formatado pronto para colar e compartilhar</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalExport" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body form-stack">
+        <div class="segmented-control" id="exportScopeToggle">
+          <button type="button" class="segment-btn selected" data-scope="semana">Semana Completa</button>
+          <button type="button" class="segment-btn" data-scope="dia">Apenas Dia Selecionado</button>
+        </div>
+
+        <textarea id="exportTextarea" class="export-textarea" rows="12" readonly></textarea>
+
+        <div class="modal-footer">
+          <a id="btnOpenWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Abrir WhatsApp
+          </a>
+          <button type="button" id="btnCopyWhatsapp" class="btn btn-primary">
+            Copiar Texto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMAR RESET ==================== -->
+  <div id="modalReset" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalResetTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-header">
+        <h3 id="modalResetTitle">Resetar todos os dados?</h3>
+        <button type="button" class="modal-close" data-close-modal="modalReset" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          Isso apagará sua ficha semanal, cargas salvas, exercícios personalizados e o progresso marcado no navegador. Esta ação não pode ser desfeita.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modalReset">Cancelar</button>
+        <button type="button" id="btnConfirmReset" class="btn btn-danger">Sim, resetar tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de notificações Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
