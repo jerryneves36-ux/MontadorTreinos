@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f14" />
+  <meta name="description" content="Monte, edite e execute sua ficha de treinos na academia ou em casa 100% offline." />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FitForge" />
   <title>FitForge — Montador e Acompanhamento de Treinos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -34,6 +38,22 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" id="btnInstallPwa" class="icon-btn icon-btn-accent hidden" title="Instalar aplicativo" aria-label="Instalar aplicativo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="btn-label-desktop">Instalar</span>
+          </button>
+          <button type="button" id="btnOpenBackup" class="icon-btn" title="Backup JSON dos treinos" aria-label="Exportar ou importar backup JSON">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            <span class="btn-label-desktop">Backup</span>
+          </button>
           <button type="button" id="btnOpenExport" class="icon-btn" title="Exportar ficha para WhatsApp" aria-label="Exportar ficha para WhatsApp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
@@ -579,9 +599,53 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: BACKUP JSON (EXPORTAR / IMPORTAR) ==================== -->
+  <div id="modalBackup" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalBackupTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalBackupTitle">Backup dos Treinos (JSON)</h3>
+          <p class="muted-text">Salve ou restaure sua ficha, cargas e exercícios personalizados</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalBackup" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p class="muted-text">
+          Seus dados ficam salvos offline neste dispositivo. Exporte um arquivo <code>.json</code> periodicamente para não perder seu histórico caso troque de celular ou limpe o navegador.
+        </p>
+
+        <div id="backupStorageStatus" class="storage-badge">
+          Verificando proteção de armazenamento local...
+        </div>
+
+        <div class="backup-actions">
+          <button type="button" id="btnExportBackupJson" class="btn btn-primary">
+            Exportar Backup (.json)
+          </button>
+          <button type="button" id="btnTriggerImportJson" class="btn btn-secondary">
+            Importar Backup (.json)
+          </button>
+          <input type="file" id="inputImportBackupJson" class="sr-only" accept="application/json,.json" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modalBackup">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner discreto de atualização do PWA (não interrompe treino em andamento) -->
+  <div id="pwaUpdateBanner" class="pwa-update-banner hidden" role="status" aria-live="polite">
+    <span>Nova versão do FitForge pronta</span>
+    <div class="pwa-update-actions">
+      <button type="button" id="btnApplyPwaUpdate" class="btn btn-primary btn-sm">Atualizar</button>
+      <button type="button" id="btnDismissPwaUpdate" class="btn btn-secondary btn-sm">Depois</button>
+    </div>
+  </div>
+
   <!-- Container de notificações Toast -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script src="./script.js"></script>
 </body>
 </html>
